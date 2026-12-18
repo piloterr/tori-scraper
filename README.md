@@ -9,14 +9,14 @@
 The **Piloterr Tori Scraper API** lets you extract public data from Tori as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
 - **Tori Ad API** — One Tori classified.
-- **Tori Search API** — Tori classifieds search.
+- **Tori Search API** — Search Tori, the Finnish general for-sale marketplace, by keyword or results URL with paging.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
 | [Tori Ad API](#tori-ad-api) | `/v2/tori/ad` | 100 | One Tori classified. query is the full ad URL from a search result. |
-| [Tori Search API](#tori-search-api) | `/v2/tori/search` | 200 | Tori classifieds search. query is a keyword such as pyora, or a results URL. page starts at 1. Tori, the Finnish general for-sale marketplace at `/recommerce/forsale`. Vehicle sections are not searched. |
+| [Tori Search API](#tori-search-api) | `/v2/tori/search` | 200 | Search Tori, the Finnish general for-sale marketplace, by keyword or results URL with paging. Vehicle sections are not searched. |
 
 ## Table of contents
 
@@ -154,7 +154,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Tori Search API
 
-Tori classifieds search. query is a keyword such as pyora, or a results URL. page starts at 1. Tori, the Finnish general for-sale marketplace at `/recommerce/forsale`. Vehicle sections are not searched.
+Search Tori, the Finnish general for-sale marketplace, by keyword or results URL with paging. Vehicle sections are not searched.
 
 `GET | POST https://api.piloterr.com/v2/tori/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -313,6 +313,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Tori plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
@@ -362,12 +363,12 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
+- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
+- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
 - [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
+- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
 - [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
-- [Bland Scraper API](https://github.com/piloterr/bland-scraper)
-- [Blocket Scraper API](https://github.com/piloterr/blocket-scraper)
-- [Copart Scraper API](https://github.com/piloterr/copart-scraper)
-- [Craigslist Scraper API](https://github.com/piloterr/craigslist-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
