@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "pyora")
+	params.Set("query", "polkupy\u00f6r\u00e4")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/tori/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

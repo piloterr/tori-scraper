@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node ad.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.tori.fi/recommerce/forsale/item/48144933",
+  "query": "https://www.tori.fi/recommerce/forsale/item/48259086",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tori/ad?${params}`, {

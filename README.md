@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Tori Scraper API by Piloterr – scrape Tori data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tori-scraper"><img src="images/banner.png" alt="Tori Scraper API by Piloterr – scrape Tori data as JSON" width="100%"></a>
 </p>
 
 # Tori Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tori-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Tori Scraper API** lets you extract public data from Tori as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Tori Ad API** — One Tori classified.
-- **Tori Search API** — Search Tori, the Finnish general for-sale marketplace, by keyword or results URL with paging.
+- **Tori Ad API** — Read one Tori classified ad from its URL: title, price in euros, postcode and area, first photo, seller text and date of the last edit.
+- **Tori Search API** — Search for-sale ads on Tori, the Finnish marketplace, by keyword or results URL: title, price, town, photo and date, returned as JSON.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Tori Ad API](#tori-ad-api) | `/v2/tori/ad` | 100 | One Tori classified. query is the full ad URL from a search result. |
-| [Tori Search API](#tori-search-api) | `/v2/tori/search` | 200 | Search Tori, the Finnish general for-sale marketplace, by keyword or results URL with paging. Vehicle sections are not searched. |
+| [Tori Ad API](#tori-ad-api) | `/v2/tori/ad` | 100 | Read one Tori classified ad from its URL |
+| [Tori Search API](#tori-search-api) | `/v2/tori/search` | 200 | Search for-sale ads on Tori, the Finnish marketplace, by keyword or results URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tori-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Tori Ad API
 
-One Tori classified. query is the full ad URL from a search result.
+Read one Tori classified ad from its URL: title, price in euros, postcode and area, first photo, seller text and date of the last edit.
 
 `GET | POST https://api.piloterr.com/v2/tori/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ One Tori classified. query is the full ad URL from a search result.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full ad URL. Example: https://www.tori.fi/recommerce/forsale/item/48144933 |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed ad |
+| `query` | string | ✅ | Full URL of a Tori for-sale ad. |
+| `return_page_source` | boolean | — | Return the page HTML instead of the parsed ad. |
 
 ### Python example
 
@@ -69,7 +69,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/tori/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.tori.fi/recommerce/forsale/item/48144933",
+        "query": "https://www.tori.fi/recommerce/forsale/item/48259086",
     },
     timeout=120,
 )
@@ -95,7 +95,7 @@ type ToriAd = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.tori.fi/recommerce/forsale/item/48144933",
+  "query": "https://www.tori.fi/recommerce/forsale/item/48259086",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tori/ad?${params}`, {
@@ -116,7 +116,7 @@ POST https://api.piloterr.com/v2/tori/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.tori.fi/recommerce/forsale/item/48144933"}
+{"query": "https://www.tori.fi/recommerce/forsale/item/48259086"}
 ```
 </details>
 
@@ -126,15 +126,15 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.tori.fi/recommerce/forsale/item/48144933",
-  "date": "2026-10-06",
-  "image": "https://img.tori.net/dynamic/default/item/48144933/817739c5-c28f-4ce9-a595-b5ac6a88f85e",
-  "price": 80,
-  "title": "Tunturi pyora",
+  "url": "https://www.tori.fi/recommerce/forsale/item/48259086",
+  "date": "2026-11-16",
+  "image": "https://img.tori.net/dynamic/default/item/48259086/c60af1ff-d672-43d6-b0c7-38d91040671c",
+  "price": 1200,
+  "title": "Crescent Elly sähköavusteinen polkupyörä",
   "currency": "EUR",
-  "location": "20540 Turku, Nummi-Ylioppilaskylä, Varsinais-Suomi",
-  "description": "Myydään pyörä ilman akkua. Kori edessä. Nouto Turusta",
-  "price_display": "80 €"
+  "location": "20760 Kaarina, Piispanristi, Varsinais-Suomi",
+  "description": "Crescent Elly\nSähköavusteinen hybridi polkupyörä\n8-vaihdetta\nHydrauliset jarrut\nPisrosuojarenkaat 28”\nRunkokoko 51cm\nAjettu 4800km\nNyt kä…",
+  "price_display": "1 200 €"
 }
 ```
 
@@ -142,19 +142,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `date` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `title` | string |  |
-| `currency` | string |  |
-| `location` | string |  |
-| `description` | string |  |
-| `price_display` | string |  |
+| `url` | string | URL of the ad that was read. |
+| `date` | string | Date of the last edit of the ad, as year-month-day. |
+| `image` | string | URL of the first photo. |
+| `price` | integer | Asking price as a number. |
+| `title` | string | Title of the ad. |
+| `currency` | string | Currency code, EUR. |
+| `location` | string | Postcode and area of the item. |
+| `description` | string | Text written by the seller. |
+| `price_display` | string | Price formatted with its currency sign. |
 
 ## Tori Search API
 
-Search Tori, the Finnish general for-sale marketplace, by keyword or results URL with paging. Vehicle sections are not searched.
+Search for-sale ads on Tori, the Finnish marketplace, by keyword or results URL: title, price, town, photo and date, returned as JSON.
 
 `GET | POST https://api.piloterr.com/v2/tori/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -162,9 +162,9 @@ Search Tori, the Finnish general for-sale marketplace, by keyword or results URL
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a full results URL. Example: pyora |
-| `page` | number | — | Page number, starting at 1. Example: 2 |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed listing |
+| `query` | string | ✅ | Keyword, or the full URL of a Tori for-sale results page. |
+| `page` | number | — | Page number, starting at 1. |
+| `return_page_source` | boolean | — | Return the page HTML in `result` instead of the parsed ads. |
 
 ### Python example
 
@@ -177,7 +177,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/tori/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "pyora",
+        "query": "polkupy\u00f6r\u00e4",
     },
     timeout=120,
 )
@@ -211,7 +211,7 @@ type ToriSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "pyora",
+  "query": "polkupy\u00f6r\u00e4",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tori/search?${params}`, {
@@ -232,7 +232,7 @@ POST https://api.piloterr.com/v2/tori/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "pyora"}
+{"query": "polkupyörä"}
 ```
 </details>
 
@@ -244,22 +244,32 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.tori.fi/recommerce/forsale/item/48144933",
-      "date": "2026-10-06",
-      "image": "https://img.tori.net/dynamic/default/item/48144933/817739c5-c28f-4ce9-a595-b5ac6a88f85e",
-      "price": 80,
-      "title": "Tunturi pyora",
+      "url": "https://www.tori.fi/recommerce/forsale/item/50312593",
+      "date": "2026-12-28",
+      "image": "https://img.tori.net/dynamic/default/item/50312593/b3c847bd-51b6-45fb-9c03-1223f72a0a74",
+      "price": 489,
+      "title": "Helkama Jopo 1-v polkupyörä",
       "currency": "EUR",
-      "location": "Nummi-Ylioppilaskylä, Turku",
-      "price_display": "80 €"
+      "location": "Vammala Keskus, Sastamala",
+      "price_display": "489 €"
+    },
+    {
+      "url": "https://www.tori.fi/recommerce/forsale/item/51395560",
+      "date": "2026-12-28",
+      "image": "https://img.tori.net/dynamic/default/item/51395560/cc78e54d-7d6b-4699-98cf-b0251741c6c3",
+      "price": 121,
+      "title": "Raleigh Easy polkupyörä matalalla rungolla",
+      "currency": "EUR",
+      "location": "Espoon Keskus, Espoo",
+      "price_display": "121 €"
     }
   ],
   "pagination": {
-    "next": "https://www.tori.fi/recommerce/forsale/search?q=pyora&page=2",
+    "next": "https://www.tori.fi/recommerce/forsale/search?q=polkupy%C3%B6r%C3%A4&page=2",
     "page": 1,
     "per_page": 53,
-    "total_pages": 2,
-    "total_results": 123
+    "total_pages": 50,
+    "total_results": 28646
   }
 }
 ```
@@ -268,7 +278,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads of the page: title, url, price, price_display, currency, location, image and date. A value an ad does not show is left out. |
 | `results[].url` | string |  |
 | `results[].date` | string |  |
 | `results[].image` | string |  |
@@ -277,7 +287,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].currency` | string |  |
 | `results[].location` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -311,7 +321,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Tori plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Tori plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=tori-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -327,7 +337,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/tori/ad` **100**, `/v2/tori/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/tori/ad` **100**, `/v2/tori/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=tori-scraper) for plans.
 
 ### What data does the Tori API return?
 
@@ -363,31 +373,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=tori-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tori-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tori-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tori-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Tori is a trademark of its respective owner. This repository is not affiliated with or endorsed by Tori. Examples are released under the MIT license.</sub>

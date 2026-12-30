@@ -14,7 +14,7 @@ public class AdExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.tori.fi/recommerce/forsale/item/48144933");
+        String query = "query=" + enc("https://www.tori.fi/recommerce/forsale/item/48259086");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/tori/ad?" + query))

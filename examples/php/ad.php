@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php ad.php
 
 $params = http_build_query([
-    'query' => 'https://www.tori.fi/recommerce/forsale/item/48144933',
+    'query' => 'https://www.tori.fi/recommerce/forsale/item/48259086',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/tori/ad?' . $params);

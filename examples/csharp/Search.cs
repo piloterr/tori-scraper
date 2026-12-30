@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("pyora");
+    "query=" + Uri.EscapeDataString("polkupy\u00f6r\u00e4");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/tori/search?" + query);
 var body = await response.Content.ReadAsStringAsync();

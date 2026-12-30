@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/tori/ad")
-uri.query = URI.encode_www_form('query' => 'https://www.tori.fi/recommerce/forsale/item/48144933')
+uri.query = URI.encode_www_form('query' => 'https://www.tori.fi/recommerce/forsale/item/48259086')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

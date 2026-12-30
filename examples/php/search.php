@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'pyora',
+    'query' => 'polkupyörä',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/tori/search?' . $params);
